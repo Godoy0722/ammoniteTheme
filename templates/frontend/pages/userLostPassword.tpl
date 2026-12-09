@@ -31,7 +31,7 @@
 
 	{if $error}
 		<div class="alert alert-danger" role="alert">
-			{translate key=$error}
+			{translate key=$error reason=$reason}
 		</div>
 	{/if}
 
@@ -51,6 +51,15 @@
 				</div>
 			</div>
 		</div>
+
+		{* altcha spam blocker *}
+		{if $altchaEnabled}
+			<div class="row mt-5">
+				<div class="col-12 col-xl-7 max-w-sm-900">
+					<altcha-widget challengejson='{$altchaChallenge|@json_encode}' floating></altcha-widget>
+				</div>
+			</div>
+		{/if}
 
 		<div class="row align-items-center mt-5 max-w-sm-900">
 			<div class="col-10 col-xl-4">

@@ -77,6 +77,15 @@
             </div>
         </div>
 
+        {* altcha spam blocker *}
+        {if $altchaEnabled}
+            <div class="row mb-4">
+                <div class="col-12 col-md-6">
+                    <altcha-widget challengejson='{$altchaChallenge|@json_encode}' floating></altcha-widget>
+                </div>
+            </div>
+        {/if}
+
         <div class="row">
             <div class="col-12 col-md-6">
                 <div class="form-group form-group-buttons">
