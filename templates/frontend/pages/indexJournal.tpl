@@ -20,7 +20,7 @@
 {include file="frontend/components/header.tpl" pageTitleTranslated=$currentJournal->getLocalizedName()}
 
 <div class="ammonite-hero-section max-w-xl-1200 mx-0 mx-xl-auto"
-    style='background-image: url({if !$homepageImage}"https://source.unsplash.com/random/1920x1080/?library"{else}{$baseUrl}/public/journals/{$currentContext->getId()}/{$homepageImage.uploadName|escape:"url"}{/if})'>
+    {if $homepageImage}style='background-image: url({$baseUrl}/public/journals/{$currentContext->getId()}/{$homepageImage.uploadName|escape:"url"})'{/if}>
     <div class="row max-w-xl-1200 mx-0 mx-xl-auto justify-content-center ammonite-inner-hero-section">
         <div class="col-12 col-lg-10 px-0" style="z-index: 2;">
             <h1 class="ammonite-hero-main-text">{$currentJournal->getLocalizedDescription()|strip_unsafe_html}</h1>
